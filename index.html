@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivacity Institute — 25 Math SSC CGL/CHSL Mock (Bilingual)</title>
+  <title>Vivacity Institute — 25 Math SSC CGL/CHSL Mock</title>
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
@@ -55,29 +55,132 @@
     const POS_MARK = 2;
     const NEG_MARK = 0.5;
 
-    const rawQuestions = `
-Q: If $x + \\frac{1}{x} = 3$, find the value of $x^5 + \\frac{1}{x^5}$.
-Q_BN: যদি $x + \\frac{1}{x} = 3$ হয়, তবে $x^5 + \\frac{1}{x^5}$-এর মান কত?
-A: 123
-A_BN: ১২৩
-B: 110
-B_BN: ১১০
-C: 141
-C_BN: ১৪১
-D: 126
-D_BN: ১২৬
-ANS: A
+    const questions = [
+      { q: "If $x + \\frac{1}{x} = 3$, find the value of $x^5 + \\frac{1}{x^5}$.", qBn: "যদি $x + \\frac{1}{x} = 3$ হয়, তবে $x^5 + \\frac{1}{x^5}$-এর মান কত?", opts: [["123","১২৩"],["110","১১০"],["141","১৪১"],["126","১২৬"]], ans: 0 },
+      { q: "If $a + b + c = 0$, what is the value of $\\frac{a^2}{bc} + \\frac{b^2}{ca} + \\frac{c^2}{ab}$?", qBn: "যদি $a + b + c = 0$ হয়, তবে $\\frac{a^2}{bc} + \\frac{b^2}{ca} + \\frac{c^2}{ab}$-এর মান কত?", opts: [["0","০"],["1","১"],["3","৩"],["-3","-৩"]], ans: 2 },
+      { q: "If $x^2 - 5x + 1 = 0$, find the value of $\\frac{x^4 + 1}{x^2}$.", qBn: "যদি $x^2 - 5x + 1 = 0$ হয়, তবে $\\frac{x^4 + 1}{x^2}$-এর মান কত?", opts: [["23","২৩"],["25","২৫"],["27","২৭"],["21","২১"]], ans: 0 },
+      { q: "What is the remainder when $2^{100}$ is divided by $7$?", qBn: "$2^{100}$-কে $7$ দিয়ে ভাগ করলে ভাগশেষ কত হবে?", opts: [["1","১"],["2","২"],["4","৪"],["6","৬"]], ans: 1 },
+      { q: "Find the last two digits of $3^{400}$.", qBn: "$3^{400}$-এর শেষ দুটি অঙ্ক কত?", opts: [["01","০১"],["21","২১"],["41","৪১"],["81","৮১"]], ans: 0 },
+      { q: "If $\\sin\\theta + \\cos\\theta = \\sqrt{2}$, find the value of $\\sin^6\\theta + \\cos^6\\theta$.", qBn: "যদি $\\sin\\theta + \\cos\\theta = \\sqrt{2}$ হয়, তবে $\\sin^6\\theta + \\cos^6\\theta$-এর মান কত?", opts: [["$\\frac{1}{2}$","$\\frac{1}{2}$"],["$\\frac{1}{4}$","$\\frac{1}{4}$"],["$\\frac{3}{4}$","$\\frac{3}{4}$"],["$1$","$1$"]], ans: 1 },
+      { q: "Evaluate $\\tan 1^\\circ \\tan 2^\\circ \\tan 3^\\circ \\cdots \\tan 89^\\circ$.", qBn: "$\\tan 1^\\circ \\tan 2^\\circ \\tan 3^\\circ \\cdots \\tan 89^\\circ$-এর মান নির্ণয় করো।", opts: [["0","০"],["1","১"],["$\\sqrt{3}$","$\\sqrt{3}$"],["Undefined","অসংজ্ঞাত"]], ans: 1 },
+      { q: "In $\\triangle ABC$, $AD$ is the internal angle bisector of $\\angle A$. If $AB = 10$, $AC = 6$, and $BC = 8$, find $BD$.", qBn: "$\\triangle ABC$-এ $AD$ হলো $\\angle A$-এর অন্তঃসমদ্বিখণ্ডক। $AB = 10$, $AC = 6$ এবং $BC = 8$ হলে $BD$-এর দৈর্ঘ্য কত?", opts: [["3","৩"],["4","৪"],["5","৫"],["6","৬"]], ans: 2 },
+      { q: "Two circles of radii $5\\text{ cm}$ and $3\\text{ cm}$ touch each other externally. Find the length of their direct common tangent.", qBn: "$5\\text{ cm}$ এবং $3\\text{ cm}$ ব্যাসার্ধের দুটি বৃত্ত পরস্পরকে বহিঃস্পর্শ করলে তাদের সরল সাধারণ স্পর্শকের দৈর্ঘ্য কত?", opts: [["$2\\sqrt{15}\\text{ cm}$","$2\\sqrt{15}\\text{ cm}$"],["$4\\sqrt{15}\\text{ cm}$","$4\\sqrt{15}\\text{ cm}$"],["$8\\text{ cm}$","$8\\text{ cm}$"],["$16\\text{ cm}$","$16\\text{ cm}$"]], ans: 0 },
+      { q: "A cyclic quadrilateral $ABCD$ has $\\angle A = 65^\\circ$ and $\\angle B = 80^\\circ$. Find $\\angle D - \\angle C$.", qBn: "একটি বৃত্তস্থ চতুর্ভুজ $ABCD$-এর $\\angle A = 65^\\circ$ এবং $\\angle B = 80^\\circ$ হলে $\\angle D - \\angle C$-এর মান কত?", opts: [["$10^\\circ$","$10^\\circ$"],["$15^\\circ$","$15^\\circ$"],["$20^\\circ$","$20^\\circ$"],["$25^\\circ$","$25^\\circ$"]], ans: 1 },
+      { q: "Find the maximum value of $3\\sin x + 4\\cos x + 10$.", qBn: "$3\\sin x + 4\\cos x + 10$-এর সর্বোচ্চ মান কত?", opts: [["13","১৩"],["14","১৪"],["15","১৫"],["17","১৭"]], ans: 2 },
+      { q: "If $\\log_{10} 2 = 0.3010$, how many digits are in $2^{50}$?", qBn: "$\\log_{10} 2 = 0.3010$ হলে $2^{50}$-এ মোট কয়টি অঙ্ক আছে?", opts: [["15","১৫"],["16","১৬"],["17","১৭"],["14","১৪"]], ans: 1 },
+      { q: "Find the number of trailing zeros in $125!$.", qBn: "$125!$-এর শেষে কয়টি শূন্য আছে?", opts: [["24","২৪"],["28","২৮"],["30","৩০"],["31","৩১"]], ans: 3 },
+      { q: "If the roots of $x^2 - px + q = 0$ differ by $1$, then which relation holds?", qBn: "$x^2 - px + q = 0$ সমীকরণের মূলদ্বয়ের পার্থক্য $1$ হলে কোন সম্পর্কটি সঠিক?", opts: [["$p^2 - 4q = 1$","$p^2 - 4q = 1$"],["$p^2 + 4q = 1$","$p^2 + 4q = 1$"],["$q^2 - 4p = 1$","$q^2 - 4p = 1$"],["$p^2 - 4q = -1$","$p^2 - 4q = -1$"]], ans: 0 },
+      { q: "Find the sum of all positive divisors of $360$.", qBn: "$360$-এর সব ধনাত্মক ভাজকের যোগফল কত?", opts: [["1080","১০৮০"],["1170","১১৭০"],["1240","১২৪০"],["960","৯৬০"]], ans: 1 },
+      { q: "In how many ways can $5$ boys and $4$ girls sit in a row such that no two girls sit together?", qBn: "$5$ জন ছেলে ও $4$ জন মেয়েকে একটি সারিতে কত উপায়ে বসানো যায় যাতে কোনো দুটি মেয়ে পাশাপাশি না বসে?", opts: [["14400","১৪৪০০"],["28800","২৮৮০০"],["1036800","১০৩৬৮০০"],["518400","৫১৮৪০০"]], ans: 2 },
+      { q: "A fair die is rolled twice. What is the probability that the sum is a prime number?", qBn: "একটি নিরপেক্ষ ছক্কা দুবার নিক্ষেপ করলে যোগফল মৌলিক সংখ্যা হওয়ার সম্ভাবনা কত?", opts: [["$\\frac{5}{12}$","$\\frac{5}{12}$"],["$\\frac{7}{18}$","$\\frac{7}{18}$"],["$\\frac{1}{2}$","$\\frac{1}{2}$"],["$\\frac{11}{36}$","$\\frac{11}{36}$"]], ans: 0 },
+      { q: "Find the area of a triangle with vertices $(0,0)$, $(4,0)$, and $(0,6)$.", qBn: "$(0,0)$, $(4,0)$ এবং $(0,6)$ শীর্ষবিন্দুবিশিষ্ট ত্রিভুজের ক্ষেত্রফল কত?", opts: [["10","১০"],["12","১২"],["24","২৪"],["6","৬"]], ans: 1 },
+      { q: "A shopkeeper marks an article $40\%$ above cost price and allows two successive discounts of $10\%$ and $20\%$. What is the net profit or loss percent?", qBn: "এক দোকানদার ক্রয়মূল্যের চেয়ে $40\%$ বেশি ধার্যমূল্য রাখে এবং পরপর $10\%$ ও $20\%$ ছাড় দেয়। নিট লাভ বা ক্ষতির শতকরা হার কত?", opts: [["$0.8\%$ profit","$0.8\%$ লাভ"],["$0.8\%$ loss","$0.8\%$ ক্ষতি"],["$1.2\%$ profit","$1.2\%$ লাভ"],["$1.2\%$ loss","$1.2\%$ ক্ষতি"]], ans: 0 },
+      { q: "The compound interest on a certain sum for $2$ years at $10\%$ per annum is ₹$420$. Find the simple interest on the same sum for the same period and rate.", qBn: "বার্ষিক $10\%$ হারে $2$ বছরের চক্রবৃদ্ধি সুদ ₹$420$ হলে, একই মূলধনের একই সময় ও হারে সরল সুদ কত?", opts: [["₹$380$","₹$380$"],["₹$400$","₹$400$"],["₹$410$","₹$410$"],["₹$420$","₹$420$"]], ans: 1 },
+      { q: "If the arithmetic mean of two positive numbers is $13$ and their geometric mean is $12$, find the difference between them.", qBn: "দুটি ধনাত্মক সংখ্যার সমান্তরীয় গড় $13$ এবং গুণোত্তরীয় গড় $12$ হলে সংখ্যা দুটির পার্থক্য কত?", opts: [["5","৫"],["10","১০"],["12","১২"],["14","১৪"]], ans: 1 },
+      { q: "A train covers a distance at $60\\text{ km/h}$ and returns at $40\\text{ km/h}$. What is the average speed for the whole journey?", qBn: "একটি ট্রেন $60\\text{ km/h}$ বেগে গিয়ে $40\\text{ km/h}$ বেগে ফিরে আসে। সমগ্র যাত্রার গড় গতিবেগ কত?", opts: [["$50\\text{ km/h}$","$50\\text{ km/h}$"],["$48\\text{ km/h}$","$48\\text{ km/h}$"],["$52\\text{ km/h}$","$52\\text{ km/h}$"],["$45\\text{ km/h}$","$45\\text{ km/h}$"]], ans: 1 },
+      { q: "A solid metallic sphere of radius $6\\text{ cm}$ is melted and recast into small cones of radius $3\\text{ cm}$ and height $4\\text{ cm}$. How many cones can be formed?", qBn: "$6\\text{ cm}$ ব্যাসার্ধের একটি নিরেট ধাতব গোলক গলিয়ে $3\\text{ cm}$ ব্যাসার্ধ ও $4\\text{ cm}$ উচ্চতার কয়টি শঙ্কু তৈরি করা যাবে?", opts: [["18","১৮"],["20","২০"],["24","২৪"],["36","৩৬"]], ans: 2 },
+      { q: "If $A : B = 3 : 4$ and $B : C = 6 : 5$, find $A : B : C$.", qBn: "যদি $A : B = 3 : 4$ এবং $B : C = 6 : 5$ হয়, তবে $A : B : C$ কত?", opts: [["$9 : 12 : 10$","$9 : 12 : 10$"],["$3 : 6 : 5$","$3 : 6 : 5$"],["$6 : 8 : 5$","$6 : 8 : 5$"],["$18 : 24 : 15$","$18 : 24 : 15$"]], ans: 0 },
+      { q: "A and B can complete a work in $12$ days, B and C in $15$ days, and C and A in $20$ days. In how many days will A alone complete the work?", qBn: "A ও B একটি কাজ $12$ দিনে, B ও C $15$ দিনে এবং C ও A $20$ দিনে করতে পারে। A একা কাজটি কত দিনে করবে?", opts: [["20","২০"],["24","২৪"],["30","৩০"],["40"," ৪০"]], ans: 2 }
+    ];
 
-Q: If $a + b + c = 0$, what is the value of $\\frac{a^2}{bc} + \\frac{b^2}{ca} + \\frac{c^2}{ab}$?
-Q_BN: যদি $a + b + c = 0$ হয়, তবে $\\frac{a^2}{bc} + \\frac{b^2}{ca} + \\frac{c^2}{ab}$-এর মান কত?
-A: 0
-A_BN: ০
-B: 1
-B_BN: ১
-C: 3
-C_BN: ৩
-D: -3
-D_BN: -৩
-ANS: C
+    let over = false, secLeft = DURATION_SEC, timerId = null;
+    const quizEl = document.getElementById("quiz");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const resultEl = document.getElementById("result");
+    const timerEl = document.getElementById("timer");
+    const picked = {};
 
-Q: If $x^2 - 5x + 1 = 0$, find the value of $\\frac{x^4 + 1}{x^2}$.
+    function typesetMath() {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+        window.MathJax.typesetPromise().catch(() => {});
+      }
+    }
+
+    function renderTimer() {
+      timerEl.textContent = `${String((secLeft / 60) | 0).padStart(2, "0")}:${String(secLeft % 60).padStart(2, "0")}`;
+    }
+
+    function renderQuiz() {
+      quizEl.innerHTML = "";
+      questions.forEach((item, i) => {
+        const box = document.createElement("div");
+        box.className = "qbox";
+        box.innerHTML = `<p class="q-title"><b>${i + 1}. ${item.q}</b><span class="bn-sub">${item.qBn}</span></p>`;
+        item.opts.forEach((op, idx) => {
+          const b = document.createElement("button");
+          b.className = "opt";
+          b.innerHTML = `${String.fromCharCode(65 + idx)}. ${op[0]}<span class="opt-bn">${op[1]}</span>`;
+          b.onclick = () => {
+            if (over) return;
+            picked[i] = idx;
+            [...box.querySelectorAll(".opt")].forEach(x => x.style.borderColor = "#334155");
+            b.style.borderColor = "#22c55e";
+          };
+          box.appendChild(b);
+        });
+        quizEl.appendChild(box);
+      });
+      typesetMath();
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      secLeft = DURATION_SEC;
+      renderTimer();
+      timerId = setInterval(() => {
+        if (over) { clearInterval(timerId); return; }
+        secLeft--;
+        renderTimer();
+        if (secLeft <= 0) { clearInterval(timerId); finish(true); }
+      }, 1000);
+    }
+
+    function finish(auto = false) {
+      if (over) return;
+      over = true;
+      clearInterval(timerId);
+      submitBtn.disabled = true;
+      document.querySelectorAll(".opt").forEach(b => b.disabled = true);
+
+      let score = 0, correct = 0, wrong = 0, skipped = 0;
+      const review = [];
+      questions.forEach((q, i) => {
+        const ansLetter = String.fromCharCode(65 + q.ans);
+        if (picked[i] === undefined) {
+          skipped++;
+          review.push(`Q${i + 1}: Skipped (${ansLetter})`);
+        } else if (picked[i] === q.ans) {
+          correct++;
+          score += POS_MARK;
+        } else {
+          wrong++;
+          score -= NEG_MARK;
+          review.push(`Q${i + 1}: Wrong (${ansLetter})`);
+        }
+      });
+
+      resultEl.style.display = "block";
+      resultEl.innerHTML = `
+        <div><b>${auto ? "Time Up — Auto Submitted" : "Test Submitted"}</b></div>
+        <div><b>Score: ${score}</b> / ${questions.length * POS_MARK}</div>
+        <div>Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${skipped}</div>
+        ${review.length ? `<div style="margin-top:8px;font-size:13px;color:#cbd5e1;">${review.join(" • ")}</div>` : ""}
+      `;
+    }
+
+    resetBtn.onclick = () => {
+      over = false;
+      Object.keys(picked).forEach(k => delete picked[k]);
+      submitBtn.disabled = false;
+      resultEl.style.display = "none";
+      renderQuiz();
+      startTimer();
+    };
+
+    submitBtn.onclick = () => finish(false);
+    renderQuiz();
+    startTimer();
+  </script>
+</body>
+</html>
